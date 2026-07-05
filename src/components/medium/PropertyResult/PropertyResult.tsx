@@ -1,7 +1,7 @@
 "use client";
 import React, { Suspense, useEffect, useState } from "react";
 import Card from "../Card/Card";
-import Map from "../Map/Map";
+import Map from "../Map/DynamicMap";
 import useStore from "@/store/store";
 import CardSkeleton from "../Card/Card.Skeleton";
 import { getProperties } from "@/app/actions/propertyActions";

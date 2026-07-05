@@ -11,7 +11,7 @@ import {
 } from "../../../../utils/validation/ListPropertyForm.schema";
 import { ListingStatus, PropertyType } from "@prisma/client";
 import CountrySelect from "@/components/small/CountrySelect/CountrySelect";
-import Map from "@/components/medium/Map/Map";
+import Map from "@/components/medium/Map/DynamicMap";
 import Input from "@/components/small/Input/Input";
 import { LatLngExpression } from "leaflet";
 import useGeocoding from "@/hooks/useGeoCoding";

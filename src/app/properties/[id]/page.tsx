@@ -9,7 +9,7 @@ import Image from "next/image";
 import Button from "@/components/small/Button/Button";
 import { LuCalendarDays } from "react-icons/lu";
 import ExploreProperties from "@/components/large/ExploreProperties/ExploreProperties";
-import Map from "@/components/medium/Map/Map";
+import Map from "@/components/medium/Map/DynamicMap";
 import { getPropertyById } from "@/app/actions/propertyActions";
 import DeletePropertyButton from "@/components/small/Button/DeletePropertyButton";
 import DeletePropertyModal from "@/components/medium/DeletePropertyModal/DeletePropertyModal";

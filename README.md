@@ -4,6 +4,13 @@ A modern real estate platform built with Next.js 14, featuring property listings
 
 ## 🌟 Features
 
+### AI-Powered Features (Google Gemini)
+- **Natural-Language Search**: Type "3 bed house in London under 500k" and the AI parses it into structured filters (status, type, price range, beds/baths, location) with a graceful fallback to plain text search
+- **AI Price Estimator**: While listing a property, get a suggested price range grounded in comparable listings from the marketplace database
+- **AI Price Insights**: Every property detail page shows an estimated market range and whether the asking price is above, below, or within it (cached 24h in Redis)
+- **Structured output**: All AI responses use Gemini JSON-schema constrained output validated with Zod — no fragile text parsing
+- **Rate limiting**: Per-user daily limits on AI actions via Upstash Redis
+
 ### Core Features
 - **Property Listings**: Browse and search properties with advanced filtering
 - **User Authentication**: Secure login/signup with Google OAuth and email/password
@@ -12,6 +19,8 @@ A modern real estate platform built with Next.js 14, featuring property listings
 - **Property Management**: List, edit, and manage your properties
 - **Favorites System**: Like and save properties to your favorites
 - **Notifications**: Real-time notifications for chat requests and property likes
+- **Admin Panel**: User management (activate/deactivate) and listing moderation at `/admin`, role-gated in middleware and server actions
+- **Contact Form**: Sends real email via Brevo SMTP
 - **Responsive Design**: Mobile-first design with Tailwind CSS
 
 ### User Features
@@ -217,8 +226,18 @@ CLOUDINARY_API_SECRET="your_cloudinary_api_secret"
 
 # App
 NEXTAUTH_URL="http://localhost:3000"
-VERCEL_URL="http://localhost:3000"
+
+# Google Gemini (AI search + price insights)
+GOOGLE_GEMINI_API_KEY="your_gemini_api_key"
+
+# Contact form email (Brevo SMTP)
+BREVO_SMTP_HOST="smtp-relay.brevo.com"
+BREVO_SMTP_USER="your_brevo_smtp_user"
+BREVO_SMTP_KEY="your_brevo_smtp_key"
+CONTACT_RECEIVER_EMAIL="you@example.com"
 ```
+
+See `.env.example` for the full list.
 
 ### Installation
 
@@ -239,12 +258,23 @@ VERCEL_URL="http://localhost:3000"
    npx prisma db push
    ```
 
-4. **Run the development server**
+   For an existing database created before the `latlng` column became
+   `Float[]`, run the one-time migration:
+   ```bash
+   npx prisma db execute --file prisma/latlng_migration.sql --schema prisma/schema.prisma
+   ```
+
+4. **Seed an admin user** (optional, unlocks `/admin`)
+   ```sql
+   UPDATE "User" SET "userType" = 'ADMIN' WHERE email = 'you@example.com';
+   ```
+
+5. **Run the development server**
    ```bash
    npm run dev
    ```
 
-5. **Open your browser**
+6. **Open your browser**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 📱 Key Pages
