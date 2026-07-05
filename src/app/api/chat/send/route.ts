@@ -63,7 +63,7 @@ export async function POST(req: Request) {
 		});
 		return new Response("OK");
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return new Response("There was an error sending a message", {
 			status: 500,
 		});

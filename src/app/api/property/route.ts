@@ -2,12 +2,23 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { listPropertyFormSchema } from "../../../../utils/validation/ListPropertyForm.schema";
 import prisma from "@/lib/prisma";
+import { getSessionUser } from "../../../../utils/helpers";
 
 export async function POST(request: Request) {
 	try {
+		const user = await getSessionUser();
+		if (!user) {
+			return NextResponse.json(
+				{ error: "You must be logged in to list a property." },
+				{ status: 401 }
+			);
+		}
 		const body = await request.json();
 		const parsedBody = listPropertyFormSchema.parse(body);
-		const newListing = await prisma.property.create({ data: parsedBody });
+		const newListing = await prisma.property.create({
+			// Never trust the client for ownership — always the session user
+			data: { ...parsedBody, listedById: user.id },
+		});
 		return NextResponse.json(
 			{ message: "Property listed successfully.", property: newListing },
 			{ status: 201 }
@@ -21,7 +32,7 @@ export async function POST(request: Request) {
 				{ status: 400 }
 			);
 		}
-		console.log(error);
+		console.error("Error creating property listing:", error);
 		return NextResponse.json(
 			{
 				error: error.message

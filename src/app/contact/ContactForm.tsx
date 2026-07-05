@@ -8,27 +8,36 @@ import {
 	ContactFormSchema,
 } from "../../../utils/validation/ContactForm.schema";
 import { useState } from "react";
+import { sendContactMessage } from "@/app/actions/contactActions";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const ContactForm = () => {
 	const [loading, setLoading] = useState(false);
-	const onSubmit = (values: ContactFormInputs) => {
+	const toastOptions = {
+		position: "bottom-right",
+		autoClose: 5000,
+		hideProgressBar: false,
+		closeOnClick: true,
+		pauseOnHover: true,
+		draggable: true,
+		progress: undefined,
+		theme: "colored",
+		transition: Slide,
+	} as const;
+	const onSubmit = async (
+		values: ContactFormInputs,
+		{ resetForm }: { resetForm: () => void }
+	) => {
 		setLoading(true);
-		setTimeout(() => {
-			toast.success("Message sent!", {
-				position: "bottom-right",
-				autoClose: 5000,
-				hideProgressBar: false,
-				closeOnClick: true,
-				pauseOnHover: true,
-				draggable: true,
-				progress: undefined,
-				theme: "colored",
-				transition: Slide,
-			});
-			setLoading(false);
-		}, 3000);
+		const result = await sendContactMessage(values);
+		if (result.success) {
+			toast.success("Message sent!", toastOptions);
+			resetForm();
+		} else {
+			toast.error(result.error || "Failed to send message", toastOptions);
+		}
+		setLoading(false);
 	};
 	return (
 		<Formik<ContactFormInputs>

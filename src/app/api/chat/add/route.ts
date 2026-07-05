@@ -6,6 +6,7 @@ import { ZodError } from "zod";
 import { pusherServer } from "@/lib/pusher";
 import { toPusherKey } from "@/lib/utils";
 import { NotificationType } from "../../../../../utils/types";
+import { createNotification } from "@/lib/notifications";
 
 export async function POST(req: Request) {
 	try {
@@ -44,13 +45,10 @@ export async function POST(req: Request) {
 				status: 400,
 			});
 		}
-		await fetch(`http://${process.env.VERCEL_URL}/api/notification`, {
-			method: "POST",
-			body: JSON.stringify({
-				receiverId: id,
-				senderId: userId,
-				type: NotificationType.CHAT_REQUEST,
-			}),
+		await createNotification({
+			receiverId: id,
+			senderId: userId,
+			type: NotificationType.CHAT_REQUEST,
 		});
 		await db.sadd(`chat:${id}:incoming_chat_requests`, userId);
 		pusherServer.trigger(
@@ -64,7 +62,7 @@ export async function POST(req: Request) {
 		if (error instanceof ZodError) {
 			return new Response("Invalid payload", { status: 422 });
 		}
-		console.log(error);
+		console.error(error);
 		return new Response("An error occured please try again later", {
 			status: 500,
 		});

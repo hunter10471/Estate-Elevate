@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { ListingStatus, Prisma, PropertyType } from "@prisma/client";
 import { getSessionUser } from "../../../utils/helpers";
 import { NotificationType } from "../../../utils/types";
+import { createNotification } from "@/lib/notifications";
 
 export const getProperties = async (
 	status?: ListingStatus | null,
@@ -92,7 +93,7 @@ export const getPropertyById = async (id: string) => {
 
 		return property;
 	} catch (error: any) {
-		console.log(error);
+		console.error(error);
 	}
 };
 
@@ -106,7 +107,7 @@ export const deleteProperty = async (id: string) => {
 			});
 		}
 	} catch (error: any) {
-		console.log(error);
+		console.error(error);
 		return;
 	}
 	revalidatePath("/properties");
@@ -131,7 +132,7 @@ export const getUsersProperties = async () => {
 		}
 		return [];
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return [];
 	}
 };
@@ -162,7 +163,7 @@ export const getLikedProperties = async () => {
 		}
 		return [];
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return [];
 	}
 };
@@ -173,15 +174,12 @@ export const addLike = async (userId: string, propertyId: string) => {
 		const property = await getPropertyById(propertyId);
 		const sessionUser = await getSessionUser();
 
-		if (property?.listedBy.id !== sessionUser?.id) {
-			await fetch(`http://${process.env.VERCEL_URL}/api/notification`, {
-				method: "POST",
-				body: JSON.stringify({
-					receiverId: property?.listedBy.id,
-					senderId: userId,
-					propertyId,
-					type: NotificationType.LIKE_PROPERTY,
-				}),
+		if (property && sessionUser && property.listedBy.id !== sessionUser.id) {
+			await createNotification({
+				receiverId: property.listedBy.id,
+				senderId: sessionUser.id,
+				propertyId,
+				type: NotificationType.LIKE_PROPERTY,
 			});
 		}
 		return await prisma.likedProperty.create({
@@ -191,7 +189,7 @@ export const addLike = async (userId: string, propertyId: string) => {
 			},
 		});
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 	}
 };
 
@@ -207,6 +205,6 @@ export const removeLike = async (userId: string, propertyId: string) => {
 			},
 		});
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 	}
 };

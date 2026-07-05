@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 		await db.srem(`chat:${user.id}:incoming_chat_requests`, id);
 		return new Response("OK");
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return new Response();
 	}
 }

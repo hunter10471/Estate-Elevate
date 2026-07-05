@@ -20,7 +20,7 @@ export const getCurrentUser = async (): Promise<SafeUser | null> => {
 		}
 		return null;
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return null;
 	}
 };
@@ -67,7 +67,7 @@ export const updateCurrentUser = async (
 			throw new Error("Unauthorized action, user must be logged in.");
 		}
 	} catch (error: any) {
-		console.log(error);
+		console.error(error);
 		return error;
 	}
 };
@@ -82,7 +82,7 @@ export const getUserById = async (id: string) => {
 		}
 		return user;
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return null;
 	}
 };

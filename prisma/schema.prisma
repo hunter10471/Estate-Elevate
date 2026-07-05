@@ -78,7 +78,7 @@ model Property {
   city String
   state String
   country String
-  latlng Int[]
+  latlng Float[]
   bedrooms Int
   bathrooms Int
   area Float

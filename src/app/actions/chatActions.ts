@@ -64,7 +64,7 @@ export const getMessages = async (chatId: string) => {
 		const messages = MessageArraySchema.parse(reverseMessages);
 		return messages;
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return [];
 	}
 };
@@ -80,6 +80,6 @@ export const getLastMessage = async (chatId: string) => {
 		const lastMessage: Message = JSON.parse(result);
 		return lastMessage;
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 	}
 };

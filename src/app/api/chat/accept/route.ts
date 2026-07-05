@@ -44,7 +44,7 @@ export async function POST(req: Request) {
 		await db.srem(`chat:${user.id}:incoming_chat_requests`, chatPartner.id);
 		return new Response("OK");
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		if (error instanceof ZodError) {
 			return new Response("Invalid request payload", { status: 422 });
 		}

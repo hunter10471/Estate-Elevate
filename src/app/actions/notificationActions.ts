@@ -27,7 +27,7 @@ export const getUserNotifications = async (id: string) => {
 		);
 		return parsedNotifications;
 	} catch (error) {
-		console.log(error);
+		console.error(error);
 		return [];
 	}
 };
