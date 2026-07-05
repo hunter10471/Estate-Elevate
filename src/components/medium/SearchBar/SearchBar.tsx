@@ -19,7 +19,7 @@ const SearchBar = ({}: SearchBarProps) => {
 	const handleSearch = () => {
 		const url = new URL("/properties", window.location.origin);
 		url.searchParams.append(
-			"type",
+			"status",
 			isBuy ? ListingStatus.SALE : ListingStatus.RENT
 		);
 		url.searchParams.append("query", location);

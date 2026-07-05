@@ -33,6 +33,8 @@ const PropertyResult = ({
 	const minPrice = searchParams.get("minPrice");
 	const maxPrice = searchParams.get("maxPrice");
 	const sortBy = searchParams.get("sortBy");
+	const bedrooms = searchParams.get("bedrooms");
+	const bathrooms = searchParams.get("bathrooms");
 	const isMap = useStore((state) => state.isMap);
 	const toggleLoadingFalse = useStore((state) => state.toggleLoadingFalse);
 	const toggleLoadingTrue = useStore((state) => state.toggleLoadingTrue);
@@ -47,19 +49,31 @@ const PropertyResult = ({
 				query,
 				minPrice,
 				maxPrice,
-				sortBy
+				sortBy,
+				undefined,
+				bedrooms,
+				bathrooms
 			);
 			setProperties(data);
 			setResults(data.length);
 		} catch (error) {
-			console.log(error);
+			console.error(error);
 		}
 		toggleLoadingFalse();
 	};
 
 	useEffect(() => {
 		queryProperties();
-	}, [query, propertyType, status, minPrice, maxPrice, sortBy]);
+	}, [
+		query,
+		propertyType,
+		status,
+		minPrice,
+		maxPrice,
+		sortBy,
+		bedrooms,
+		bathrooms,
+	]);
 
 	return (
 		<div className={`flex ${!isMap ? "" : "lg:gap-10"} mb-10 transition-all`}>

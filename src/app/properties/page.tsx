@@ -1,6 +1,7 @@
 import { getProperties } from "@/app/actions/propertyActions";
 import { getCurrentUser } from "@/app/actions/userActions";
 import ListPropertyModal from "@/components/large/ListPropertyModal/ListPropertyModal";
+import AISearchBar from "@/components/medium/AISearchBar/AISearchBar";
 import Filterbar from "@/components/medium/Filterbar/Filterbar";
 import PropertyResult from "@/components/medium/PropertyResult/PropertyResult";
 import QueryHeading from "@/components/medium/QueryHeading/QueryHeading";
@@ -13,6 +14,7 @@ const page = async () => {
 	const properties = await getProperties();
 	return (
 		<div className="select-none">
+			<AISearchBar />
 			<Filterbar />
 			<div className="relative mb-5 lg:mb-10 mt-10 flex justify-between lg:flex-row flex-col">
 				<QueryHeading resultNumber={properties && properties.length} />

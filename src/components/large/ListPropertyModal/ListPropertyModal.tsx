@@ -31,6 +31,7 @@ import { RiImageAddLine } from "react-icons/ri";
 import { PiHandshake } from "react-icons/pi";
 import { RxValueNone } from "react-icons/rx";
 import StepIndicator from "@/components/medium/StepIndicator/StepIndicator";
+import AiPriceSuggestion from "@/components/medium/AiPriceSuggestion/AiPriceSuggestion";
 import { toFormikValidationSchema } from "zod-formik-adapter";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import { useRouter } from "next/navigation";
@@ -499,6 +500,23 @@ const ListPropertyModal = ({ children, userId }: ListPropertyModal) => {
 								<RxValueNone size={20} /> Not Negotiable
 							</div>
 						</div>
+						<AiPriceSuggestion
+							input={{
+								type: formikState.values.type,
+								status: formikState.values.status,
+								city: formikState.values.city,
+								state: formikState.values.state,
+								country: formikState.values.country,
+								bedrooms: formikState.values.bedrooms,
+								bathrooms: formikState.values.bathrooms,
+								area: formikState.values.area,
+								yearBuilt: formikState.values.yearBuilt,
+								facilities: formikState.values.facilities,
+							}}
+							onApply={(price) =>
+								formikState.setFieldValue("price", price)
+							}
+						/>
 					</div>
 				);
 			default:

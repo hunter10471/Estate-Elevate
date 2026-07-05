@@ -20,6 +20,7 @@ import AddChatButton from "@/components/small/Button/AddChatButton";
 import { getSessionUser } from "../../../../utils/helpers";
 import { PiHandshake } from "react-icons/pi";
 import { RxValueNone } from "react-icons/rx";
+import PriceInsights from "@/components/medium/PriceInsights/PriceInsights";
 import { FaDollarSign } from "react-icons/fa6";
 import { TbCarCrane } from "react-icons/tb";
 
@@ -119,6 +120,11 @@ const page = async ({ params: { id } }: PageProps) => {
 							</h1>
 						</div>
 					</div>
+					<PriceInsights
+						propertyId={property.id}
+						askingPrice={property.price}
+						isRent={property.status === ListingStatus.RENT}
+					/>
 					<div className="flex flex-col py-3 border-b-2 border-gray-300">
 						<h1 className="font-medium text-[18px]">Owner Detail</h1>
 						<div className="my-3 flex items-center gap-3">

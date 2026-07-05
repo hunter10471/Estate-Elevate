@@ -12,6 +12,7 @@
 		"@auth/prisma-adapter": "^2.4.1",
 		"@cloudinary/react": "^1.13.0",
 		"@cloudinary/url-gen": "^1.19.0",
+		"@google/genai": "^2.10.0",
 		"@prisma/client": "^5.15.1",
 		"@upstash/redis": "^1.32.0",
 		"bcrypt": "^5.1.1",

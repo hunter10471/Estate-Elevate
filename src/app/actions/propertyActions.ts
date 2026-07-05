@@ -14,7 +14,9 @@ export const getProperties = async (
 	minPrice?: string | null,
 	maxPrice?: string | null,
 	sort?: string | null,
-	limit?: number
+	limit?: number,
+	bedrooms?: string | null,
+	bathrooms?: string | null
 ) => {
 	try {
 		const where: Prisma.PropertyWhereInput = {};
@@ -52,13 +54,23 @@ export const getProperties = async (
 				{ city: { contains: query, mode: "insensitive" } },
 				{ state: { contains: query, mode: "insensitive" } },
 				{ country: { contains: query, mode: "insensitive" } },
-				{
-					price: {
-						...(minPrice && { gt: Number(minPrice) }),
-						...(maxPrice && { lt: Number(maxPrice) }),
-					},
-				},
 			];
+		}
+
+		// Price is a constraint, not a search alternative — keep it out of OR
+		if (minPrice || maxPrice) {
+			where.price = {
+				...(minPrice && { gte: Number(minPrice) }),
+				...(maxPrice && { lte: Number(maxPrice) }),
+			};
+		}
+
+		if (bedrooms) {
+			where.bedrooms = { gte: Number(bedrooms) };
+		}
+
+		if (bathrooms) {
+			where.bathrooms = { gte: Number(bathrooms) };
 		}
 
 		const properties = await prisma.property.findMany({
