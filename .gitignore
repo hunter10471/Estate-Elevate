@@ -37,3 +37,7 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# iCloud sync conflict copies
+* 2.*
+* 2
